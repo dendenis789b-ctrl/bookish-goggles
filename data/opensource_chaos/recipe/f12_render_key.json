@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["minecraft:redstone", "minecraft:stone_button"],
+  "result": { "id": "opensource_chaos:f12_render_key", "count": 1 }
+}

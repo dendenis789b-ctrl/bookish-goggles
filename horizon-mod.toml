@@ -1,0 +1,18 @@
+[mod]
+id = "opensource_chaos"
+name = "OpenSource Chaos: Bodycam & Kernel Panic"
+version = "1.0.0"
+side = "both"
+game = "26.3"
+capabilities = [
+    "world-write",
+    "entities",
+    "dimensions",
+    "render-override",
+    "camera-override",
+    "hud-overlay",
+    "blocks",
+    "items",
+    "recipes",
+    "audio-override"
+]

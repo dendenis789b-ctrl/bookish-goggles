@@ -1,0 +1,18 @@
+{
+  "block.opensource_chaos.broken_realistic_grass": "Сломанная реалистичная трава (4K UV Glitch)",
+  "block.opensource_chaos.error_portal_grid": "Сетка портала [ERROR: SEGFAULT]",
+  "block.opensource_chaos.kpp_turnstile": "Турникет КПП (Вход по пропускам)",
+  "block.opensource_chaos.gcc_compiler_block": "Печь-Компилятор GCC",
+  "item.opensource_chaos.f12_render_key": "Клавиша F12 (Render Image)",
+  "item.opensource_chaos.bodycam_unit": "Нагрудная камера BODYCAM (ПКМ — Вкл/Выкл)",
+  "item.opensource_chaos.rustc_sword": "Меч компилятора rustc (Пробивает Delete Cube)",
+  "item.opensource_chaos.audacity_earrape_potion": "Зелье перегруза Audacity (+500 дБ)",
+  "item.opensource_chaos.kpp_pass": "Бумажный пропуск с печатью КПП",
+  "item.opensource_chaos.blender_hotkey_cannon": "Хоткей-Пушка Blender (Стреляет клавишами)",
+  "entity.opensource_chaos.delete_cube_boss": "Delete Cube [MISSING TEXTURE]",
+  "entity.opensource_chaos.suzanne_minion": "Обезьяна Сюзанна (Non-Manifold)",
+  "dimension.opensource_chaos.viewport_gray": "Мир Рендера (Solid Gray Viewport)",
+  "boss.opensource_chaos.delete_cube.name": "Delete Cube [MISSING TEXTURE]",
+  "boss.opensource_chaos.delete_cube.lore": "§6[ВНИМАНИЕ] §fDelete Cube вернулся из корзины сцены! Он призывает Сюзанн и сбрасывает координаты (Alt+G).",
+  "boss.opensource_chaos.delete_cube.drop_msg": "§6[ПОБЕДА] §fDelete Cube удален! Выпали §eХоткей-Пушка Blender§f и §cКамера BODYCAM§f!"
+}

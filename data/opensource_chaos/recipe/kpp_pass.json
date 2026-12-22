@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["minecraft:paper", "minecraft:ink_sac"],
+  "result": { "id": "opensource_chaos:kpp_pass", "count": 1 }
+}

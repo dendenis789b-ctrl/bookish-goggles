@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["minecraft:dirt", "minecraft:stone"],
+  "result": { "id": "opensource_chaos:broken_realistic_grass", "count": 1 }
+}
