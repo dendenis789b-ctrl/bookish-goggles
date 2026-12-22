@@ -1,0 +1,77 @@
+name: Auto-Unzip to Repo & Build .hmod
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Auto-unzip archives into repository
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -gt 0 ]; then
+            for z in "${zips[@]}"; do
+              echo "Распаковка архива: $z"
+              mkdir -p temp_extract
+              unzip -o "$z" -d temp_extract
+
+              items=(temp_extract/*)
+              if [ ${#items[@]} -eq 1 ] && [ -d "${items[0]}" ]; then
+                cp -rf "${items[0]}"/* .
+              else
+                cp -rf temp_extract/* .
+              fi
+
+              rm -rf temp_extract "$z"
+            done
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@https://github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Auto-unzip archive contents [skip ci]"
+              git push
+            fi
+          fi
+
+      - name: Install Rust toolchain & wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install cargo-horizon-mod
+        run: |
+          cargo install --locked \
+            --git https://github.com \
+            --rev f1bb66f353cf67f2aa4665293fc75c8d91186fc7 \
+            cargo-horizon-mod
+
+      - name: Fetch official Horizon SDK
+        run: |
+          git clone --depth 1 https://github.com /tmp/horizon-template
+          cp -r /tmp/horizon-template/.horizon ./.horizon
+
+      - name: Build .hmod package (WASM)
+        run: cargo horizon-mod build --wasm
+
+      - name: Test .hmod in Horizon Sandbox
+        run: cargo horizon-mod check target/horizon-mod/*.hmod
+
+      - name: Upload compiled .hmod artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: opensource-chaos-hmod
+          path: target/horizon-mod/*.hmod
